@@ -74,6 +74,10 @@ conda create -n lingbot-depth python=3.9
 conda activate lingbot-depth
 python -m pip install -e .
 ```
+
+xFormers is optional. It is installed on x86-64 only, because the pinned version has no ARM
+wheel. Its attention needs CUDA, so set `XFORMERS_DISABLED=1` to run on CPU.
+
 ## Quick Start
 
 **Inference:**
