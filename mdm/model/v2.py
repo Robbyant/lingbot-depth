@@ -186,8 +186,10 @@ class MDMModel(nn.Module):
             omit_batch_dim = False
         image = image.to(dtype=self.dtype, device=self.device)
 
-        if (depth_in is not None) and (depth_in.dim() == 2):
-            depth_in = depth_in.unsqueeze(0).to(dtype=self.dtype, device=self.device)
+        if depth_in is not None:
+            if depth_in.dim() == 2:
+                depth_in = depth_in.unsqueeze(0)
+            depth_in = depth_in.to(dtype=self.dtype, device=self.device)
 
         original_height, original_width = image.shape[-2:]
         area = original_height * original_width
@@ -278,8 +280,10 @@ class MDMModel(nn.Module):
             omit_batch_dim = False
         image = image.to(dtype=self.dtype, device=self.device)
 
-        if (depth_in is not None) and (depth_in.dim() == 2):
-            depth_in = depth_in.unsqueeze(0).to(dtype=self.dtype, device=self.device)
+        if depth_in is not None:
+            if depth_in.dim() == 2:
+                depth_in = depth_in.unsqueeze(0)
+            depth_in = depth_in.to(dtype=self.dtype, device=self.device)
 
         original_height, original_width = image.shape[-2:]
         area = original_height * original_width
