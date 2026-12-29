@@ -197,6 +197,10 @@ Examples:
         help='Device to use (default: auto - uses CUDA if available)'
     )
     parser.add_argument(
+        '--fp32', action='store_true',
+        help='Disable BF16 autocast and run inference in float32'
+    )
+    parser.add_argument(
         '--no-mask', action='store_true',
         help='Disable masking of invalid regions'
     )
@@ -302,6 +306,7 @@ Examples:
                 image_tensor,
                 depth_in=depth_tensor,
                 apply_mask=not args.no_mask,
+                use_fp16=not args.fp32,
                 intrinsics=intrinsics_tensor
             )
         inference_time = time.time() - start_time
