@@ -111,6 +111,10 @@ depth_pred = output['depth']  # Refined depth map
 points = output['points']      # 3D point cloud
 ```
 
+If you see `"replication_pad2d_cuda" not implemented for 'BFloat16'`, disable BF16 autocast
+by passing `use_fp16=False` to `model.infer`. Keep the model and inputs in float32 as above.
+This may use more GPU memory.
+
 **Run example:**
 
 The model is automatically downloaded from Hugging Face on first run (no manual download needed):
@@ -118,6 +122,9 @@ The model is automatically downloaded from Hugging Face on first run (no manual 
 ```bash
 # Basic usage - processes example 0
 python example.py
+
+# Run in float32 if BF16 operators are unavailable
+python example.py --fp32
 
 # Use a different example (0-7 available)
 python example.py --example 1
@@ -256,7 +263,7 @@ The model returns a dictionary:
 model.infer(
     image,                                   # RGB tensor [B, 3, H, W]
     depth_in=None,                           # Input depth [B, H, W]
-    use_fp16=True,                           # Mixed precision inference
+    use_fp16=True,                           # Enable BF16 autocast
     intrinsics=None,                         # Camera intrinsics [B, 3, 3]
 )
 ```
